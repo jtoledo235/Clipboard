@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFB Dynasty Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>CFB Dynasty Tracker</h1>
+  <p class="subtitle">Your personal dynasty, saved right on this computer.</p>
+</header>
+
+<main>
+
+  <!-- PLAYERS SECTION -->
+  <section class="card">
+    <h2>Add a Player</h2>
+    <form id="player-form">
+      <div class="form-grid">
+        <label>
+          Name
+          <input type="text" id="player-name" required placeholder="e.g. John Smith">
+        </label>
+        <label>
+          Position
+          <select id="player-position" required>
+            <option value="QB">QB</option>
+            <option value="RB">RB</option>
+            <option value="WR">WR</option>
+            <option value="TE">TE</option>
+            <option value="OL">OL</option>
+            <option value="DL">DL</option>
+            <option value="LB">LB</option>
+            <option value="CB">CB</option>
+            <option value="S">S</option>
+            <option value="K">K</option>
+            <option value="P">P</option>
+            <option value="ATH">ATH</option>
+          </select>
+        </label>
+        <label>
+          Class Year
+          <select id="player-class" required>
+            <option value="FR">Freshman</option>
+            <option value="RS-FR">Redshirt Freshman</option>
+            <option value="SO">Sophomore</option>
+            <option value="RS-SO">Redshirt Sophomore</option>
+            <option value="JR">Junior</option>
+            <option value="RS-JR">Redshirt Junior</option>
+            <option value="SR">Senior</option>
+            <option value="RS-SR">Redshirt Senior</option>
+          </select>
+        </label>
+        <label>
+          Rating (0-99)
+          <input type="number" id="player-rating" min="0" max="99" required placeholder="e.g. 85">
+        </label>
+      </div>
+      <button type="submit">Add Player</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Roster</h2>
+    <div class="table-wrap">
+      <table id="players-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Class</th>
+            <th>Rating</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="players-tbody">
+        </tbody>
+      </table>
+      <p id="players-empty" class="empty-message">No players yet. Add your first player above.</p>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="card">
+    <h2>Add Season Stats</h2>
+    <form id="stat-form">
+      <div class="form-grid">
+        <label>
+          Player
+          <select id="stat-player" required></select>
+        </label>
+        <label>
+          Season (Year)
+          <input type="number" id="stat-season" required placeholder="e.g. 2026">
+        </label>
+        <label>
+          Passing Yards
+          <input type="number" id="stat-passing" min="0" value="0">
+        </label>
+        <label>
+          Rushing Yards
+          <input type="number" id="stat-rushing" min="0" value="0">
+        </label>
+        <label>
+          Receiving Yards
+          <input type="number" id="stat-receiving" min="0" value="0">
+        </label>
+        <label>
+          Touchdowns
+          <input type="number" id="stat-touchdowns" min="0" value="0">
+        </label>
+        <label>
+          Tackles
+          <input type="number" id="stat-tackles" min="0" value="0">
+        </label>
+      </div>
+      <button type="submit">Add Season Stats</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Season Stats</h2>
+    <div class="table-wrap">
+      <table id="stats-table">
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Season</th>
+            <th>Pass Yds</th>
+            <th>Rush Yds</th>
+            <th>Rec Yds</th>
+            <th>TDs</th>
+            <th>Tackles</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="stats-tbody">
+        </tbody>
+      </table>
+      <p id="stats-empty" class="empty-message">No season stats yet. Add a player first, then log their stats above.</p>
+    </div>
+  </section>
+
+  <section class="card backup-card">
+    <h2>Backup Your Data</h2>
+    <p class="hint">Your data is saved automatically in this browser. As extra insurance, you can download a backup file any time, and load it back in later if needed.</p>
+    <div class="backup-buttons">
+      <button type="button" id="export-btn">Download Backup</button>
+      <label class="file-btn">
+        Load Backup
+        <input type="file" id="import-input" accept=".json" hidden>
+      </label>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Phase 1 &mdash; Players, Stats &amp; Roster Table</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
