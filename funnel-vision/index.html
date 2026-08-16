@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funnel Vision | OKC Funnel Cake Food Truck</title>
+<meta name="description" content="Funnel Vision — fresh 8-inch funnel cakes at pop-ups, festivals, powwows, and private events around Oklahoma City. Love at first bite.">
+
+<!-- ============================================================
+     GOOGLE FONTS
+     Pacifico = the brush-script "wordmark" font (name, headlines, tagline ONLY)
+     Poppins  = the everyday font (body text, menu, nav, buttons)
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     BRAND COLOR VARIABLES
+     Do not change these hex values — they are the official
+     Funnel Vision brand colors. See the brand brief for roles.
+     ============================================================ */
+  :root {
+    --blush-pink: #F9DCE6;       /* primary background */
+    --bubblegum-rose: #E7356B;   /* primary accent: buttons, headlines, links */
+    --cotton-teal: #1B9BA3;      /* secondary accent: icons, secondary buttons */
+    --golden-sugar: #F9AD1E;     /* highlight: prices, badges, specials */
+    --petal-pink: #ED9AB3;       /* soft accent: card backgrounds, hover fills */
+    --charcoal: #3A2A2F;         /* body text color (never pure black) */
+    --white: #FFFFFF;
+
+    --font-display: 'Pacifico', cursive;
+    --font-body: 'Poppins', sans-serif;
+
+    --radius: 18px;
+    --shadow-soft: 0 8px 24px rgba(231, 53, 107, 0.15);
+  }
+
+  /* ---------- RESET / BASE ---------- */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px; /* so sections don't hide under the sticky nav */
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--blush-pink);
+    color: var(--charcoal);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  a { text-decoration: none; color: inherit; }
+
+  ul { list-style: none; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  .label {
+    font-family: var(--font-body);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 14px;
+  }
+
+  section { padding: 80px 0; }
+
+  .section-heading {
+    font-family: var(--font-body);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: clamp(24px, 4vw, 36px);
+    color: var(--bubblegum-rose);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .section-subtext {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 48px auto;
+    color: var(--charcoal);
+    opacity: 0.85;
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 14px;
+    padding: 16px 32px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .btn-primary {
+    background-color: var(--bubblegum-rose);
+    color: var(--white);
+    box-shadow: var(--shadow-soft);
+  }
+  .btn-primary:hover {
+    background-color: #d12a5c;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(231, 53, 107, 0.28);
+  }
+
+  .btn-secondary {
+    background-color: var(--white);
+    color: var(--cotton-teal);
+    border: 2px solid var(--cotton-teal);
+  }
+  .btn-secondary:hover {
+    background-color: var(--cotton-teal);
+    color: var(--white);
+    transform: translateY(-3px);
+  }
+
+  /* ---------- PLACEHOLDER IMAGE BLOCKS ----------
+     Swap these out for real photos later. Each one is clearly
+     labeled so the owner knows exactly what photo goes where. */
+  .img-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: repeating-linear-gradient(
+      135deg,
+      var(--petal-pink),
+      var(--petal-pink) 12px,
+      #f6c6d6 12px,
+      #f6c6d6 24px
+    );
+    border: 3px dashed var(--bubblegum-rose);
+    border-radius: var(--radius);
+    color: var(--charcoal);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 16px;
+  }
+
+  /* ============================================================
+     HEADER / NAV BAR
+     ============================================================ */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background-color: var(--blush-pink);
+    box-shadow: 0 2px 12px rgba(58, 42, 47, 0.08);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--bubblegum-rose);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+  }
+
+  .nav-links a {
+    font-family: var(--font-body);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 13px;
+    color: var(--charcoal);
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--bubblegum-rose); }
+
+  /* Hamburger button — hidden on desktop, shown on mobile */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+  }
+  .hamburger span {
+    width: 26px;
+    height: 3px;
+    background-color: var(--bubblegum-rose);
+    border-radius: 3px;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: var(--blush-pink);
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      box-shadow: 0 8px 12px rgba(58, 42, 47, 0.08);
+    }
+    .nav-links.open { max-height: 320px; }
+    .nav-links a {
+      padding: 16px;
+      width: 100%;
+      text-align: center;
+      border-top: 1px solid rgba(231, 53, 107, 0.15);
+    }
+    .hamburger { display: flex; }
+  }
+
+  /* ============================================================
+     HERO SECTION
+     ============================================================ */
+  .hero {
+    padding: 90px 0 70px 0;
+    background: linear-gradient(180deg, var(--blush-pink) 0%, var(--petal-pink) 130%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    color: var(--cotton-teal);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 7vw, 76px);
+    color: var(--bubblegum-rose);
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+
+  .hero-tagline {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 30px);
+    color: var(--cotton-teal);
+    margin-bottom: 24px;
+  }
+
+  .hero-copy {
+    max-width: 460px;
+    margin-bottom: 32px;
+    opacity: 0.9;
+  }
+
+  .hero-img {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+  }
+
+  @media (max-width: 850px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-copy { margin-left: auto; margin-right: auto; }
+    .hero-img { max-width: 380px; margin: 0 auto; }
+  }
+
+  /* ============================================================
+     MENU SECTION
+     ============================================================ */
+  .menu { background-color: var(--white); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .menu-card {
+    background-color: var(--blush-pink);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 30px rgba(231, 53, 107, 0.22);
+  }
+
+  .menu-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .menu-item-name {
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--charcoal);
+  }
+
+  .menu-item-price {
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--golden-sugar);
+    white-space: nowrap;
+  }
+
+  .menu-item-desc {
+    font-size: 14px;
+    opacity: 0.85;
+  }
+
+  .menu-promo {
+    margin-top: 40px;
+    text-align: center;
+    background-color: var(--petal-pink);
+    border-radius: var(--radius);
+    padding: 18px 24px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .menu-promo strong { color: var(--bubblegum-rose); }
+
+  /* ============================================================
+     ABOUT SECTION
+     ============================================================ */
+  .about { background-color: var(--blush-pink); }
+  .about-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .about p { font-size: 17px; opacity: 0.9; }
+
+  /* ============================================================
+     BOOK US / CONTACT FORM SECTION
+     ============================================================ */
+  .book { background-color: var(--white); }
+
+  .book-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px;
+    align-items: flex-start;
+  }
+
+  .book-copy p { margin-bottom: 16px; opacity: 0.9; }
+
+  .book-copy ul { margin: 16px 0; }
+  .book-copy li {
+    padding-left: 26px;
+    position: relative;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .book-copy li::before {
+    content: "✦";
+    color: var(--golden-sugar);
+    position: absolute;
+    left: 0;
+  }
+
+  form {
+    background-color: var(--blush-pink);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow-soft);
+    display: grid;
+    gap: 16px;
+  }
+
+  .form-row { display: grid; gap: 16px; }
+  @media (min-width: 560px) {
+    .form-row-2 { grid-template-columns: 1fr 1fr; }
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    color: var(--charcoal);
+  }
+
+  input, select, textarea {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-color: var(--white);
+    color: var(--charcoal);
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--cotton-teal);
+  }
+
+  textarea { resize: vertical; min-height: 110px; }
+
+  @media (max-width: 850px) {
+    .book-inner { grid-template-columns: 1fr; }
+  }
+
+  /* ============================================================
+     FIND US SECTION
+     ============================================================ */
+  .find-us {
+    background-color: var(--cotton-teal);
+    color: var(--white);
+    text-align: center;
+  }
+  .find-us .section-heading { color: var(--white); }
+  .find-us .section-subtext { color: var(--white); opacity: 0.95; }
+  .find-us-card {
+    max-width: 520px;
+    margin: 0 auto;
+    background-color: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .find-us-card p { margin-bottom: 14px; }
+  .find-us-card p:last-child { margin-bottom: 0; }
+
+  /* ============================================================
+     FOLLOW US / SOCIAL SECTION
+     ============================================================ */
+  .follow { background-color: var(--blush-pink); text-align: center; }
+
+  .social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--white);
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 14px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .social-btn.instagram { color: var(--bubblegum-rose); }
+  .social-btn.tiktok { color: var(--cotton-teal); }
+  .social-btn:hover { transform: translateY(-3px); background-color: var(--golden-sugar); color: var(--white); }
+
+  .follow-promo {
+    max-width: 480px;
+    margin: 0 auto;
+    background-color: var(--golden-sugar);
+    color: var(--charcoal);
+    font-weight: 600;
+    border-radius: var(--radius);
+    padding: 18px 24px;
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer {
+    background-color: var(--bubblegum-rose);
+    color: var(--white);
+    text-align: center;
+    padding: 48px 24px 32px 24px;
+  }
+  footer .wordmark { color: var(--white); margin-bottom: 16px; }
+  footer .footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  footer .footer-payments {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  footer .footer-copy {
+    font-size: 13px;
+    opacity: 0.8;
+  }
+
+  /* Little sprinkle accent used a couple of places for playful texture */
+  .sprinkle {
+    display: inline-block;
+    font-size: 20px;
+    transform: rotate(15deg);
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER / NAV BAR
+     Sticky wordmark + nav links; collapses to a hamburger on mobile.
+     ============================================================ -->
+<header>
+  <div class="nav-inner container">
+    <a href="#top" class="wordmark font-display">Funnel Vision</a>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#book">Book Us</a></li>
+        <li><a href="#find-us">Find Us</a></li>
+        <li><a href="#book">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO SECTION
+     Big brand moment: name, tagline, food photo, primary CTA.
+     ============================================================ -->
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div>
+      <p class="hero-eyebrow label">OKC's Favorite Funnel Cake Truck</p>
+      <h1 class="font-display">Funnel Vision</h1>
+      <p class="hero-tagline font-display">Love at first bite.</p>
+      <p class="hero-copy">
+        Fresh, made-to-order 8-inch funnel cakes at pop-ups, festivals,
+        powwows, and private events around Oklahoma City. Sweet, warm,
+        and worth the wait.
+      </p>
+      <a href="#book" class="btn btn-primary">Book Us for Your Event</a>
+    </div>
+
+    <!-- PHOTO PLACEHOLDER: swap with a mouth-watering hero photo of a fresh funnel cake -->
+    <div class="img-placeholder hero-img">
+      [ Hero photo goes here — a close-up, mouth-watering shot of a fresh Funnel Vision funnel cake. Replace this block with an &lt;img&gt; tag. ]
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MENU SECTION
+     Full menu with prices, shown as cards. Prices in Golden Sugar.
+     ============================================================ -->
+<section class="menu" id="menu">
+  <div class="container">
+    <h2 class="section-heading">The Menu</h2>
+    <p class="section-subtext">Every funnel cake is made fresh to order — hot, crispy, and piled high. <span class="sprinkle">✨</span></p>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <span class="menu-item-name">Original</span>
+          <span class="menu-item-price">$10</span>
+        </div>
+        <p class="menu-item-desc">Classic funnel cake dusted with powdered sugar. Simple and perfect.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <span class="menu-item-name">Fried Oreos</span>
+          <span class="menu-item-price">$10</span>
+        </div>
+        <p class="menu-item-desc">Golden fried Oreos, crispy outside, gooey inside.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <span class="menu-item-name">Strawberry Delight</span>
+          <span class="menu-item-price">$12</span>
+        </div>
+        <p class="menu-item-desc">Loaded with fresh strawberries and sweet drizzle.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <span class="menu-item-name">Oreo Overload</span>
+          <span class="menu-item-price">$12</span>
+        </div>
+        <p class="menu-item-desc">Crushed Oreos, drizzle, and all the cookie you can handle.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <span class="menu-item-name">Fruity Pebbles</span>
+          <span class="menu-item-price">$12</span>
+        </div>
+        <p class="menu-item-desc">Topped with a colorful crunch of Fruity Pebbles.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <span class="menu-item-name">Strawberry Cheesecake</span>
+          <span class="menu-item-price">$12</span>
+        </div>
+        <p class="menu-item-desc">Strawberries, cheesecake bites, and a sweet drizzle finish.</p>
+      </div>
+    </div>
+
+    <p class="menu-promo">
+      <strong>Sweet deal:</strong> Tag @funnelvision405 in a story at the pop-up and get $2 off each item.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT / OUR STORY SECTION
+     ============================================================ -->
+<section class="about" id="about">
+  <div class="container about-inner">
+    <h2 class="section-heading">Our Story</h2>
+    <p>
+      Funnel Vision started with one simple idea: bring the carnival to
+      you. We hand-make fresh 8-inch funnel cakes to order, right on the
+      spot, at festivals, powwows, and pop-ups around Oklahoma City. No
+      shortcuts, no rush — just hot, sweet, made-with-love funnel cake
+      and a whole lot of fun. Come find us and get your fix.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     BOOK US (PRIVATE EVENTS) SECTION
+     Explains catering + a simple booking/contact form.
+     ============================================================ -->
+<section class="book" id="book">
+  <div class="container book-inner">
+    <div class="book-copy">
+      <h2 class="section-heading" style="text-align:left;">Book Us</h2>
+      <p>
+        Planning a birthday, wedding, quinceañera, or any other private
+        event? Funnel Vision brings the truck, the toppings, and the
+        carnival joy straight to you.
+      </p>
+      <ul>
+        <li>Fresh funnel cakes made to order, right at your event</li>
+        <li>Great for birthdays, weddings, quinceañeras &amp; more</li>
+        <li>We accept Cash, Square, and CashApp</li>
+      </ul>
+      <p>Fill out the form and we'll get back to you to lock in your date.</p>
+    </div>
+
+    <!--
+      BOOKING FORM
+      This is a simple no-backend form: submitting it opens the visitor's
+      email app with the details pre-filled, addressed to the business
+      email below.
+
+      >>> REPLACE_WITH_EMAIL — swap this with the real booking email <<<
+
+      Prefer submissions to land straight on a website instead of opening
+      an email app? Sign up free at https://formspree.io, create a form,
+      and change the action="mailto:REPLACE_WITH_EMAIL" line below to
+      action="https://formspree.io/f/YOUR_FORM_ID" (and remove
+      enctype="text/plain").
+    -->
+    <form action="mailto:REPLACE_WITH_EMAIL" method="POST" enctype="text/plain">
+      <div class="form-row form-row-2">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="Name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="Email" required>
+        </div>
+      </div>
+
+      <div class="form-row form-row-2">
+        <div>
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="Phone" required>
+        </div>
+        <div>
+          <label for="eventDate">Event Date</label>
+          <input type="date" id="eventDate" name="Event Date" required>
+        </div>
+      </div>
+
+      <div>
+        <label for="eventType">Event Type</label>
+        <select id="eventType" name="Event Type" required>
+          <option value="" disabled selected>Select an event type</option>
+          <option>Birthday</option>
+          <option>Wedding</option>
+          <option>Quinceañera</option>
+          <option>Festival / Public Event</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" name="Message" placeholder="Tell us about your event — guest count, location, timing, anything we should know!" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Send Booking Request</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================
+     FIND US SECTION
+     Where/when to catch the truck.
+     ============================================================ -->
+<section class="find-us" id="find-us">
+  <div class="container">
+    <h2 class="section-heading">Find Us</h2>
+    <p class="section-subtext">Catch the truck out and about around OKC.</p>
+    <div class="find-us-card">
+      <p><strong>We serve Friday nights around Oklahoma City.</strong></p>
+      <p>Locations move around from week to week, so follow us on Instagram or TikTok @funnelvision405 for our latest pop-up spots and event announcements.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOLLOW US / SOCIAL SECTION
+     ============================================================ -->
+<section class="follow" id="follow">
+  <div class="container">
+    <h2 class="section-heading">Follow Us</h2>
+    <p class="section-subtext">Follow @funnelvision405 for weekly locations, new flavors, and behind-the-scenes fun.</p>
+
+    <div class="social-buttons">
+      <a class="social-btn instagram" href="https://instagram.com/funnelvision405" target="_blank" rel="noopener noreferrer">Instagram · @funnelvision405</a>
+      <a class="social-btn tiktok" href="https://tiktok.com/@funnelvision405" target="_blank" rel="noopener noreferrer">TikTok · @funnelvision405</a>
+    </div>
+
+    <p class="follow-promo">Tag @funnelvision405 in a story at the pop-up and get $2 off each item!</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="wordmark font-display">Funnel Vision</div>
+  <div class="footer-social">
+    <a href="https://instagram.com/funnelvision405" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://tiktok.com/@funnelvision405" target="_blank" rel="noopener noreferrer">TikTok</a>
+  </div>
+  <p class="footer-payments">We accept Cash &middot; Square &middot; CashApp</p>
+  <p class="footer-copy">&copy; <span id="year"></span> Funnel Vision. Love at first bite.</p>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     Handles the mobile hamburger menu, closes it after a link is
+     tapped, and fills in the current year in the footer.
+     ============================================================ -->
+<script>
+  // Mobile menu toggle
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+
+  hamburgerBtn.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', isOpen);
+  });
+
+  // Close the mobile menu after tapping a nav link
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Auto-update the footer copyright year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
